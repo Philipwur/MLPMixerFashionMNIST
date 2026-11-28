@@ -8,10 +8,16 @@ The task was to build an image classifier in the style of the [MLP-Mixer](https:
 
 | Run | Train accuracy | Test accuracy |
 |---|---|---|
-| As submitted in 2022 (GPU) | 93.4 % | 86.5 % |
-| Rerun after tidying, November 2026 (CPU) | 93.6 % | 87.0 % |
+| As submitted in 2022 (GPU) | 93.4% | 86.5% |
+| Rerun after tidying, November 2026 (CPU) | 93.6% | 88.3% |
 
-Settings: 4×4 patches, 3 blocks, 20 channels, MLP width 160, SGD with learning rate 0.05, batch size 256, 30 epochs. There is no fixed seed, so the two runs differ slightly. The gap between train and test says it overfits a bit.
+Settings: 4×4 patches, 3 blocks, 20 channels, MLP width 160, SGD with learning rate 0.05, batch size 256, 30 epochs.
+
+<img src="training_curves.png" width="720">
+
+*Training curves of the rerun. (a) Training loss. (b) Training accuracy (line) and test accuracy after each epoch (circles). The first few points of the first epoch are off the scale in both panels (the loss starts near 2, the accuracy near 40%).*
+
+There is no fixed seed, so runs differ. Over the last ten epochs of this run the test accuracy moved between 83.8% and 88.3%, and another rerun finished at 87.0%, so the difference from the submitted 86.5% is within the noise. The gap between training and test accuracy shows that the model overfits somewhat.
 
 ## How it differs from the paper
 
@@ -25,7 +31,8 @@ The stem is the same as in the paper. A convolution with stride equal to its ker
 
 ## Files
 
-- `mlp_mixer.ipynb`: the model and the training run, with outputs.
+- `mlp_mixer.ipynb`: the model and the training run, with outputs. Its last cell saves the curves to `training_curves.csv`.
+- `plot_training.py` and `figstyle.py`: redraw the figure above from that file.
 - `my_utils.py`: helper functions from the [d2l](https://d2l.ai) textbook. I changed two things: `train_ch6` takes the optimiser and the loss as arguments, and the plotting set-up uses `matplotlib_inline`, because the IPython call it used in 2022 has since been removed.
 - `Script_Description.pdf`: the write-up I handed in with the code.
 
