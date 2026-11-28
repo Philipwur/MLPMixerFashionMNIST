@@ -44,7 +44,9 @@ def mkdir_if_not_exist(path):  #@save
 # Defined in file: ./chapter_preliminaries/calculus.md
 def use_svg_display():  #@save
     """Use the svg format to display a plot in Jupyter."""
-    display.set_matplotlib_formats('svg')
+    # IPython 9 removed display.set_matplotlib_formats; this is the replacement
+    from matplotlib_inline import backend_inline
+    backend_inline.set_matplotlib_formats('svg')
 
 
 # Defined in file: ./chapter_preliminaries/calculus.md
