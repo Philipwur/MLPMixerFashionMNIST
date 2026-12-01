@@ -29,7 +29,7 @@ Most of the errors are among the upper-body garments. Only 55% of shirts are rec
 
 ## How it differs from the paper
 
-The model follows the coursework brief, which is a simplified version of the paper's architecture:
+The model is a simplified version of the paper's architecture:
 
 - no skip connections around the two MLPs in each block
 - ReLU instead of GELU
