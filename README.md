@@ -48,7 +48,7 @@ The version I submitted was a notebook that called the training loop of the [d2l
 ## Running it
 
 ```
-pip install torch torchvision pandas matplotlib
+pip install -r requirements.txt
 python mlp_mixer.py
 python figures.py
 ```
