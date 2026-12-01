@@ -1,8 +1,6 @@
 # MLP-Mixer on Fashion-MNIST
 
-Coursework for the deep learning module (ECS659) of my MSc at Queen Mary University of London, 2022.
-
-The task was to build an image classifier in the style of the [MLP-Mixer](https://arxiv.org/abs/2105.01601). The image is cut into patches, and small fully connected layers then mix information across the patches and across the channels. There is no convolution apart from the one that cuts the patches, and no attention. The whole model is a list of layers handed to `nn.Sequential`, in one script, [`mlp_mixer.py`](mlp_mixer.py).
+Image classifier in the style of the [MLP-Mixer](https://arxiv.org/abs/2105.01601). The image is cut into patches, and small fully connected layers then mix information across the patches and across the channels. There is no convolution apart from the one that cuts the patches, and no attention. The whole model is a list of layers handed to `nn.Sequential`, in one script, [`mlp_mixer.py`](mlp_mixer.py).
 
 ## Result
 
